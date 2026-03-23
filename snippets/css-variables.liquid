@@ -1,0 +1,174 @@
+{% style %}
+ :root {
+  /* Colores principales */
+  --color-primary: #f8c8dc;      /* Rosa suave */
+  --color-primary-dark: #e8a9c3; /* Rosa más fuerte */
+  --color-accent: #000000;       /* Negro (botones, contraste) */
+
+  /* Neutrales */
+  --color-bg: #ffffff;
+  --color-text: #222222;
+  --color-muted: #777777;
+  --color-border: #eeeeee;
+
+  /* Estados */
+  --color-success: #4CAF50;
+  --color-sale: #ff4d6d;
+}
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text);
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+.btn {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--color-primary-dark);
+}
+.product-card {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 16px;
+  transition: transform 0.3s ease;
+  background: #fff;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.rating {
+  color: #f5a623;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.hero {
+  background: linear-gradient(to right, #fff, #fdebf2);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: var(--color-muted);
+}
+.benefits {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+  background: #fafafa;
+  font-size: 14px;
+}
+
+.newsletter {
+  background: #FAF9F6;
+  padding: 40px;
+  text-align: center;
+}
+
+.newsletter input {
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+}
+
+.newsletter button {
+  margin-left: 10px;
+}
+
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+
+/* Header base */
+.header {
+  background: #f5f3f1;
+  border-bottom: 1px solid #e5e5e5;
+  width:100vw;
+}
+
+/* Contenedor */
+.header-container {
+  width:100%;
+  margin: 0 auto;
+  padding: 18px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo a {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: #a94442; /* tono vino suave */
+  text-decoration: none;
+  font-style: italic;
+}
+
+/* Navegación */
+.nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav a {
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #555;
+  position: relative;
+}
+
+
+
+/* Hover */
+.nav a:hover {
+  color: #a94442;
+  text-decoration:underline #a94442;
+  font-weight:bold;
+  transition-duration:500ms;
+}
+
+/* Carrito */
+.cart a {
+  font-size: 18px;
+  text-decoration: none;
+  color: #a94442;
+}
+{% endstyle %}

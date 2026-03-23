@@ -1,0 +1,194 @@
+{% comment %} Lucent Footer Section {% endcomment %}
+
+
+<footer class="lf" role="contentinfo">
+  <div class="lf-inner">
+
+ 
+
+    <div class="lf-grid">
+
+      {% comment %} Columna 1: Conócenos {% endcomment %}
+      <div class="lf-col">
+        <div class="lf-col-title">Conócenos</div>
+        <ul class="lf-nav">
+          {% if section.settings.menu != blank %}
+            {% assign nav_menu = linklists[section.settings.menu] %}
+            {% for link in nav_menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+          {% else %}
+            <li><a href="/policies/privacy-policy">Políticas de Privacidad</a></li>
+            <li><a href="/policies/refund-policy">Políticas de Reembolso</a></li>
+            <li><a href="/policies/terms-of-service">Términos de Servicio</a></li>
+            <li><a href="/pages/contacto">Información de Contacto</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="lf-sep"></div>
+
+      {% comment %} Columna 2: Redes sociales {% endcomment %}
+      <div class="lf-col" style="display:flex; flex-direction:column; align-items:center;">
+        <div class="lf-col-title" style="text-align:center;">Síguenos</div>
+        <div class="lf-social">
+          {% if section.settings.facebook_url != blank %}
+            <div class="lf-icon">
+              <a href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="#adadab"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+            </div>
+          {% endif %}
+          {% if section.settings.instagram_url != blank %}
+            <div class="lf-icon">
+              <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#adadab" stroke-width="1.5" stroke-linecap="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="#adadab" stroke="none"/>
+                </svg>
+              </a>
+            </div>
+          {% endif %}
+          {% if section.settings.tiktok_url != blank %}
+            <div class="lf-icon">
+              <a href="{{ section.settings.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok">
+                <svg viewBox="0 0 24 24" fill="#adadab"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+              </a>
+            </div>
+          {% endif %}
+        </div>
+        <div style="font-size:11px; color:#5b5c5a; letter-spacing:1px; text-transform:uppercase; text-align:center; line-height:1.8;">
+          {{ section.settings.hours | default: 'Lun – Vie' }}<br>
+          {{ section.settings.hours_range | default: '9am – 6pm COT' }}
+        </div>
+      </div>
+
+      <div class="lf-sep"></div>
+
+      {% comment %} Columna 3: Contacto {% endcomment %}
+      <div class="lf-col" style="display:flex; flex-direction:column; align-items:flex-end;">
+        <div class="lf-col-title" style="text-align:right;">Contáctanos</div>
+        {% if section.settings.contact_email != blank %}
+          <div class="lf-contact-item" style="align-items:flex-end;">
+            <span class="lf-contact-label">Email</span>
+            <span class="lf-contact-val">
+              <a href="mailto:{{ section.settings.contact_email }}" style="color:#adadab; text-decoration:none;">{{ section.settings.contact_email }}</a>
+            </span>
+          </div>
+        {% endif %}
+        {% if section.settings.contact_whatsapp != blank %}
+          <div class="lf-contact-item" style="align-items:flex-end;">
+            <span class="lf-contact-label">WhatsApp</span>
+            <span class="lf-contact-val">
+              <a href="https://wa.me/{{ section.settings.contact_whatsapp | remove: '+' | remove: ' ' }}" target="_blank" style="color:#adadab; text-decoration:none;">{{ section.settings.contact_whatsapp }}</a>
+            </span>
+          </div>
+        {% endif %}
+        {% if section.settings.contact_city != blank %}
+          <div class="lf-contact-item" style="align-items:flex-end; margin-top:4px;">
+            <span class="lf-contact-label">Ciudad</span>
+            <span class="lf-contact-val">{{ section.settings.contact_city }}</span>
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+
+    {% comment %} Bottom bar {% endcomment %}
+    <div class="lf-bottom">
+      <div class="lf-copy">© {{ 'now' | date: '%Y' }}, {{ section.settings.brand_name | default: shop.name }}. Todos los derechos reservados.</div>
+      <div class="lf-pays">
+        {% assign enabled_payments = shop.enabled_payment_types %}
+        {% for type in enabled_payments %}
+          {{ type | payment_type_svg_tag: class: 'lf-payment-icon' }}
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer Lucent",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nombre de la marca",
+      "default": "Lucent"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Irradia tu mejor versión"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú de navegación",
+      "info": "Si se deja vacío, se usan las políticas por defecto de Shopify"
+    },
+    {
+      "type": "header",
+      "content": "Redes Sociales"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "URL de Facebook"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "URL de Instagram"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "URL de TikTok"
+    },
+    {
+      "type": "header",
+      "content": "Contacto"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email de contacto",
+      "default": "hola@lucent.co"
+    },
+    {
+      "type": "text",
+      "id": "contact_whatsapp",
+      "label": "Número de WhatsApp",
+      "info": "Incluye código de país, ej: +57 300 000 0000",
+      "default": "+57 300 000 0000"
+    },
+    {
+      "type": "text",
+      "id": "contact_city",
+      "label": "Ciudad",
+      "default": "Barranquilla, Colombia"
+    },
+    {
+      "type": "header",
+      "content": "Horario"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Días de atención",
+      "default": "Lun – Vie"
+    },
+    {
+      "type": "text",
+      "id": "hours_range",
+      "label": "Horario",
+      "default": "9am – 6pm COT"
+    }
+  ]
+}
+{% endschema %}

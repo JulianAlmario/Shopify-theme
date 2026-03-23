@@ -1,0 +1,96 @@
+<!-- sections/newsletter.liquid -->
+<section class="py-32 bg-surface">
+  <div class="container mx-auto px-6 md:px-12">
+    <div class="bg-surface-container-highest rounded-2xl p-12 md:p-24 text-center space-y-12 relative overflow-hidden">
+
+      <!-- Background gradient accent -->
+      <div class="absolute top-0 left-0 w-full h-full bg-linear-to-tr from-primary/5 to-transparent pointer-events-none"></div>
+
+      <!-- Heading -->
+      <div class="relative z-10 space-y-6 max-w-3xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-headline font-light text-on-surface">
+          {{ section.settings.title }}
+        </h2>
+        <p class="text-on-surface-variant font-body text-lg">
+          {{ section.settings.description }}
+        </p>
+      </div>
+
+      <!-- Form -->
+      <div class="relative z-10 max-w-lg mx-auto">
+        {% form 'customer', id: 'newsletter-form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter"/>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <input
+              type="email"
+              name="contact[email]"
+              id="newsletter-email"
+              required
+              placeholder="{{ section.settings.placeholder }}"
+              class="flex-1 bg-surface-container-lowest border-none rounded-full px-8 py-5 text-on-surface focus:ring-1 focus:ring-primary/20 editorial-shadow transition-all font-body"
+            />
+            <button
+              type="submit"
+              class="bg-primary text-on-primary px-10 py-5 rounded-full font-label text-sm tracking-widest uppercase font-bold hover:bg-primary-dim transition-colors editorial-shadow whitespace-nowrap"
+            >
+              {{ section.settings.cta_label }}
+            </button>
+          </div>
+          {% if form.posted_successfully? %}
+            <p class="mt-4 text-sm text-secondary font-label">¡Gracias por suscribirte!</p>
+          {% endif %}
+          {% if form.errors %}
+            <p class="mt-4 text-sm text-error font-label">{{ form.errors | default_errors }}</p>
+          {% endif %}
+        {% endform %}
+        <p class="text-[10px] text-on-surface-variant mt-4 font-label uppercase tracking-widest opacity-60">
+          {{ section.settings.disclaimer }}
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Únete al Editorial de Lucent"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descripción",
+      "default": "Suscríbete para recibir lanzamientos exclusivos, consejos de expertos en belleza y un 15% de descuento en tu primera compra."
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder del input",
+      "default": "Tu correo electrónico"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texto del botón",
+      "default": "Suscribirme"
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Texto legal",
+      "default": "Al suscribirte, aceptas nuestra política de privacidad."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow_text": "Edición Limitada 2024",
+        "heading_line1": "Revela tu",
+        "heading_highlight": "brillo",
+        "heading_line2": "natural",
+        "subheading": "Cosmética de alta gama diseñada para iluminar tu esencia. Fórmulas botánicas que respetan la pureza de tu piel.",
+        "cta_label": "Explorar Colección",
+        "badge_label": "Ingredientes",
+        "badge_value": "98% Origen Orgánico"
+      }
+    },
+    "best_sellers": {
+      "type": "best-sellers",
+      "settings": {
+        "title": "Los Imprescindibles",
+        "subtitle": "Nuestra selección curada de favoritos globales.",
+        "view_all_label": "Ver catálogo completo",
+        "products_to_show": 4
+      }
+    },
+    "philosophy": {
+      "type": "philosophy",
+      "settings": {
+        "eyebrow": "Nuestra Filosofía",
+        "heading": "Ciencia Botánica en cada",
+        "heading_italic": "gota",
+        "description": "Utilizamos exclusivamente extractos de flores recolectadas a mano y biotecnología avanzada para crear cosméticos que no solo embellecen, sino que sanan la barrera cutánea. Sin parabenos, sin crueldad animal, solo naturaleza pura."
+      },
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "potted_plant",
+            "label": "100% Vegano"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "science",
+            "label": "Dermatológico"
+          }
+        }
+      },
+      "block_order": ["badge_1", "badge_2"]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Únete al Editorial de Lucent",
+        "description": "Suscríbete para recibir lanzamientos exclusivos, consejos de expertos en belleza y un 15% de descuento en tu primera compra.",
+        "placeholder": "Tu correo electrónico",
+        "cta_label": "Suscribirme",
+        "disclaimer": "Al suscribirte, aceptas nuestra política de privacidad."
+      }
+    }
+  },
+  "order": ["hero", "best_sellers", "philosophy", "newsletter"]
+}

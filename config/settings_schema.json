@@ -1,0 +1,81 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lucent",
+    "theme_version": "1.0.0",
+    "theme_author": "Lucent Cosmetic Editorial",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Colores",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Color primario",
+        "default": "#9b3c36"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary",
+        "label": "Color secundario",
+        "default": "#705900"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Color de fondo",
+        "default": "#f7f6f3"
+      }
+    ]
+  },
+  {
+    "name": "Tipografía",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading",
+        "label": "Fuente de títulos",
+        "default": "Noto Serif",
+        "options": [
+          { "value": "Noto Serif", "label": "Noto Serif" },
+          { "value": "Playfair Display", "label": "Playfair Display" },
+          { "value": "Cormorant Garamond", "label": "Cormorant Garamond" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "font_body",
+        "label": "Fuente de cuerpo",
+        "default": "Manrope",
+        "options": [
+          { "value": "Manrope", "label": "Manrope" },
+          { "value": "Inter", "label": "Inter" },
+          { "value": "DM Sans", "label": "DM Sans" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Redes Sociales",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "URL de Instagram"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "URL de Facebook"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "URL de Pinterest"
+      }
+    ]
+  }
+]
+

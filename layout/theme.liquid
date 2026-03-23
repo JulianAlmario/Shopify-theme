@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html class="light" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>{{ page_title }} | {{ shop.name }}</title>
+
+  {{ content_for_header }}
+
+  {{ 'tailwind.css' | asset_url | stylesheet_tag }}
+
+  <!-- Tailwind CSS -->
+  {% comment %} <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Manrope:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/> {% endcomment %}
+
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#d4d5d1",
+            "surface-variant": "#ddddd9",
+            "on-surface": "#2e2f2d",
+            "on-error-container": "#510017",
+            "on-background": "#2e2f2d",
+            "secondary-fixed": "#f5ce53",
+            "error": "#b41340",
+            "error-dim": "#a70138",
+            "on-tertiary-container": "#633323",
+            "outline": "#767775",
+            "tertiary-fixed-dim": "#eea893",
+            "surface": "#f7f6f3",
+            "on-tertiary-fixed-variant": "#6e3c2b",
+            "on-secondary-fixed": "#413200",
+            "primary": "#9b3c36",
+            "secondary": "#705900",
+            "tertiary-fixed": "#fdb5a0",
+            "primary-container": "#fc867c",
+            "on-primary-fixed-variant": "#651412",
+            "tertiary-dim": "#764231",
+            "error-container": "#f74b6d",
+            "on-secondary": "#fff1d4",
+            "inverse-primary": "#fc867c",
+            "primary-fixed-dim": "#ec7a70",
+            "background": "#f7f6f3",
+            "on-secondary-fixed-variant": "#634e00",
+            "on-primary-fixed": "#230001",
+            "tertiary": "#844d3c",
+            "on-primary-container": "#580a0a",
+            "surface-bright": "#f7f6f3",
+            "on-surface-variant": "#5b5c5a",
+            "secondary-fixed-dim": "#e6c047",
+            "primary-dim": "#8c312c",
+            "on-error": "#ffefef",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#9b3c36",
+            "inverse-on-surface": "#9d9d9a",
+            "primary-fixed": "#fc867c",
+            "secondary-container": "#f5ce53",
+            "outline-variant": "#adadab",
+            "on-tertiary-fixed": "#4a1f11",
+            "surface-container-highest": "#dbd8d4",
+            "surface-container": "#e8e8e5",
+            "on-primary": "#ffefed",
+            "on-secondary-container": "#584500",
+            "surface-container-high": "#e3e3df",
+            "on-tertiary": "#ffefeb",
+            "tertiary-container": "#fdb5a0",
+            "inverse-surface": "#0d0f0d",
+            "surface-container-low": "#f1f1ee",
+            "secondary-dim": "#624d00"
+          },
+          fontFamily: {
+            "headline": ["Noto Serif"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Manrope', sans-serif; background-color: #f7f6f3; color: #2e2f2d; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .editorial-shadow { box-shadow: 0 20px 40px rgba(46, 47, 45, 0.06); }
+    .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+  </style>
+</head>
+
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+
+  {% section 'header' %}
+
+  <main role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+</body>
+</html>

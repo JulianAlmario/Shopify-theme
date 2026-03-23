@@ -1,0 +1,112 @@
+{% comment %} <header class="header">
+  <div class="header-container">
+
+    <!-- Logo -->
+    <div class="logo">
+      <a href="/">Lucent</a>
+    </div>
+
+    <!-- Navegación -->
+    <nav class="nav">
+      <a href="/" class="active">INICIO</a>
+      <a href="/collections/all">TODOS LOS PRODUCTOS</a>
+      <a href="/pages/faq">FAQ</a>
+    </nav>
+
+    <!-- Icono carrito -->
+    <div class="cart">
+      <a href="/cart">
+        🛍️
+      </a>
+    </div>
+
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %} {% endcomment %}
+
+<!-- sections/header.liquid -->
+<nav class="fixed top-0 w-full z-50 bg-[#f7f6f3]/70 glass-nav shadow-[0_20px_40px_rgba(46,47,45,0.06)] flex justify-between items-center px-12 py-6">
+  <div class="flex items-center gap-12">
+    <!-- Logo / Brand Name -->
+    <a href="{{ routes.root_url }}" class="text-3xl font-headline italic tracking-tighter text-primary">
+      {{ section.settings.brand_name | default: shop.name }}
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="hidden md:flex gap-8 font-label text-sm tracking-widest uppercase items-center">
+      {% for link in linklists[section.settings.menu].links %}
+        <a
+          href="{{ link.url }}"
+          class="{% if link.active %}text-primary border-b border-primary/30 pb-1{% else %}text-on-surface opacity-80 hover:opacity-100 hover:text-secondary{% endif %} transition-all duration-300"
+        >
+          {{ link.title }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="flex items-center gap-6">
+    <!-- Cart Icon -->
+    <a href="{{ routes.cart_url }}" class="text-primary hover:scale-95 duration-200 ease-out relative">
+      <span class="material-symbols-outlined">shopping_bag</span>
+      {% if cart.item_count > 0 %}
+        <span class="absolute -top-2 -right-2 bg-primary text-on-primary text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+          {{ cart.item_count }}
+        </span>
+      {% endif %}
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="md:hidden text-primary" id="mobile-menu-toggle" aria-label="Abrir menú">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-40 bg-background/95 backdrop-blur-md flex-col items-center justify-center gap-8 hidden">
+  <button id="mobile-menu-close" class="absolute top-6 right-12 text-primary" aria-label="Cerrar menú">
+    <span class="material-symbols-outlined">close</span>
+  </button>
+  <nav class="flex flex-col items-center gap-8 font-label text-lg tracking-widest uppercase">
+    {% for link in linklists[section.settings.menu].links %}
+      <a href="{{ link.url }}" class="text-on-surface hover:text-primary transition-colors">
+        {{ link.title }}
+      </a>
+    {% endfor %}
+  </nav>
+</div>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const close = document.getElementById('mobile-menu-close');
+  const menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', () => menu.classList.toggle('hidden') || menu.classList.toggle('flex'));
+  close.addEventListener('click', () => menu.classList.add('hidden') && menu.classList.remove('flex'));
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Nombre de la marca",
+      "default": "Lucent"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menú de navegación",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}
